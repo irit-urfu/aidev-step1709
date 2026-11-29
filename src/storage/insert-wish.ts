@@ -29,7 +29,7 @@ export async function insertWish(factory: IDBFactory, wish: NewWish): Promise<Cr
     if (!db.objectStoreNames.contains('wishes')) return { ok: false, error: { code: 'STORAGE_INVALID' } };
     const tx = db.transaction('wishes', 'readwrite');
     const store = tx.objectStore('wishes');
-    if (store.keyPath !== 'id' || store.autoIncrement) return { ok: false, error: { code: 'STORAGE_INVALID' } };
+    if (store.keyPath !== 'id' || store.autoIncrement || store.indexNames.length > 0) return { ok: false, error: { code: 'STORAGE_INVALID' } };
     return await new Promise<CreateResult>((resolve, reject) => {
       tx.oncomplete = () => resolve({ ok: true, value: wish });
       tx.onabort = () => reject(tx.error);

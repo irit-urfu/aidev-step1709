@@ -21,19 +21,19 @@ export interface CreateDependencies {
   uuid: () => string;
 }
 
-export async function createWish(input: CreateWishInput, deps?: CreateDependencies): Promise<CreateResult> {
+interface CreateServices {
+  insert: (wish: NewWish) => Promise<CreateResult>;
+  now: () => number;
+  uuid: () => string;
+}
+
+async function createWithServices(input: CreateWishInput, services: CreateServices): Promise<CreateResult> {
   const validated = validateCreateWish(input);
   if (!validated.ok) return validated;
-  let database: IDBFactory;
   try {
-    database = deps?.database ?? globalThis.indexedDB;
-  } catch {
-    return { ok: false, error: { code: 'READ_FAILED' } };
-  }
-  try {
-    const id = deps ? deps.uuid() : crypto.randomUUID();
-    const createdAt = deps ? deps.now() : Date.now();
-    return await insertWish(database, {
+    const id = services.uuid();
+    const createdAt = services.now();
+    return await services.insert({
       ...validated.value, id, createdAt,
       readyAt: createdAt + validated.value.waitHours * 3_600_000,
       decision: null, decidedAt: null,
@@ -41,4 +41,18 @@ export async function createWish(input: CreateWishInput, deps?: CreateDependenci
   } catch {
     return { ok: false, error: { code: 'WRITE_FAILED' } };
   }
+}
+
+export function createWish(input: CreateWishInput, deps?: CreateDependencies): Promise<CreateResult> {
+  return createWithServices(input, {
+    now: deps?.now ?? Date.now,
+    uuid: deps?.uuid ?? (() => crypto.randomUUID()),
+    insert: async wish => {
+      try {
+        return await insertWish(deps?.database ?? globalThis.indexedDB, wish);
+      } catch {
+        return { ok: false, error: { code: 'READ_FAILED' } };
+      }
+    },
+  });
 }
