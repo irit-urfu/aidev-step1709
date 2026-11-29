@@ -1,3 +1,5 @@
+import { validateCreateWish } from '../../domain/validation/validate-create-wish';
+import { insertWish } from '../../storage/insert-wish';
 import type { CreateWishInput, ValidatedWishInput, ValidationFields } from '../../contracts/create-wish';
 
 export interface NewWish extends ValidatedWishInput {
@@ -20,5 +22,23 @@ export interface CreateDependencies {
 }
 
 export async function createWish(input: CreateWishInput, deps?: CreateDependencies): Promise<CreateResult> {
-  throw new Error('T-002: not implemented');
+  const validated = validateCreateWish(input);
+  if (!validated.ok) return validated;
+  let database: IDBFactory;
+  try {
+    database = deps?.database ?? globalThis.indexedDB;
+  } catch {
+    return { ok: false, error: { code: 'READ_FAILED' } };
+  }
+  try {
+    const id = deps ? deps.uuid() : crypto.randomUUID();
+    const createdAt = deps ? deps.now() : Date.now();
+    return await insertWish(database, {
+      ...validated.value, id, createdAt,
+      readyAt: createdAt + validated.value.waitHours * 3_600_000,
+      decision: null, decidedAt: null,
+    });
+  } catch {
+    return { ok: false, error: { code: 'WRITE_FAILED' } };
+  }
 }
