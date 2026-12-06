@@ -1,0 +1,231 @@
+$ npm test -- --reporter=verbose
+Start: 2026-11-28T22:08:59+05:00
+Tests SHA-256: 7d65729b8476ef63c5ce2b6b82115e33b69604146755fa8afa28dbd129394222
+
+> ne-pokupay-poka@0.1.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v4.0.18 C:/Users/user/Desktop/вайб/aidev-step1709
+
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V1 · нормализует поля, сохраняя исходный ввод 3ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V2 · цена "0,01" даёт 1 коп. 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V2 · цена "999999.99" даёт 99999999 коп. 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V2 · цена "1.1" даёт 110 коп. 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V2 · цена "1.15" даёт 115 коп. 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V2 · цена "0002" даёт 200 коп. 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V2 · цена "12990" даёт 1299000 коп. 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "0" 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "-1" 1ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "+1" 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "1000000" 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "1,001" 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "1e2" 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "NaN" 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "Infinity" 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "1 000" 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "1,2.3" 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "1." 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену ".01" 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "" 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V4 · принимает 1 кодовых точек после trim 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V4 · принимает 100 кодовых точек после trim 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V4 · отклоняет название (случай 0) 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V4 · отклоняет название (случай 1) 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V4 · отклоняет название (случай 2) 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · сохраняет паузу 24 ч 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · сохраняет паузу 48 ч 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · сохраняет паузу 72 ч 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · отклоняет паузу 0 ч 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · отклоняет паузу 12 ч 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · отклоняет паузу 25.5 ч 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · отклоняет паузу 96 ч 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V6 · возвращает ошибки трёх полей за один вызов 0ms
+   → T-001: validation is not implemented
+ × tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V7 · сохраняет название и срок второго желания 0ms
+   → T-001: validation is not implemented
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 34 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V1 · нормализует поля, сохраняя исходный ввод
+Error: T-001: validation is not implemented
+ ❯ validateCreateWish src/domain/validation/validate-create-wish.ts:4:9
+      2| 
+      3| export function validateCreateWish(_input: CreateWishInput): CreateWis…
+      4|   throw new Error('T-001: validation is not implemented');
+       |         ^
+      5| }
+      6| 
+ ❯ tests/unit/validate-create-wish.test.ts:9:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/34]⎯
+
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V2 · цена "0,01" даёт 1 коп.
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V2 · цена "999999.99" даёт 99999999 коп.
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V2 · цена "1.1" даёт 110 коп.
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V2 · цена "1.15" даёт 115 коп.
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V2 · цена "0002" даёт 200 коп.
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V2 · цена "12990" даёт 1299000 коп.
+Error: T-001: validation is not implemented
+ ❯ validateCreateWish src/domain/validation/validate-create-wish.ts:4:9
+      2| 
+      3| export function validateCreateWish(_input: CreateWishInput): CreateWis…
+      4|   throw new Error('T-001: validation is not implemented');
+       |         ^
+      5| }
+      6| 
+ ❯ tests/unit/validate-create-wish.test.ts:19:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/34]⎯
+
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "0"
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "-1"
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "+1"
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "1000000"
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "1,001"
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "1e2"
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "NaN"
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "Infinity"
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "1 000"
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "1,2.3"
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену "1."
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену ".01"
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V3 · отклоняет цену ""
+Error: T-001: validation is not implemented
+ ❯ validateCreateWish src/domain/validation/validate-create-wish.ts:4:9
+      2| 
+      3| export function validateCreateWish(_input: CreateWishInput): CreateWis…
+      4|   throw new Error('T-001: validation is not implemented');
+       |         ^
+      5| }
+      6| 
+ ❯ tests/unit/validate-create-wish.test.ts:28:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/34]⎯
+
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V4 · принимает 1 кодовых точек после trim
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V4 · принимает 100 кодовых точек после trim
+Error: T-001: validation is not implemented
+ ❯ validateCreateWish src/domain/validation/validate-create-wish.ts:4:9
+      2| 
+      3| export function validateCreateWish(_input: CreateWishInput): CreateWis…
+      4|   throw new Error('T-001: validation is not implemented');
+       |         ^
+      5| }
+      6| 
+ ❯ tests/unit/validate-create-wish.test.ts:35:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/34]⎯
+
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V4 · отклоняет название (случай 0)
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V4 · отклоняет название (случай 1)
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V4 · отклоняет название (случай 2)
+Error: T-001: validation is not implemented
+ ❯ validateCreateWish src/domain/validation/validate-create-wish.ts:4:9
+      2| 
+      3| export function validateCreateWish(_input: CreateWishInput): CreateWis…
+      4|   throw new Error('T-001: validation is not implemented');
+       |         ^
+      5| }
+      6| 
+ ❯ tests/unit/validate-create-wish.test.ts:41:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/34]⎯
+
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · сохраняет паузу 24 ч
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · сохраняет паузу 48 ч
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · сохраняет паузу 72 ч
+Error: T-001: validation is not implemented
+ ❯ validateCreateWish src/domain/validation/validate-create-wish.ts:4:9
+      2| 
+      3| export function validateCreateWish(_input: CreateWishInput): CreateWis…
+      4|   throw new Error('T-001: validation is not implemented');
+       |         ^
+      5| }
+      6| 
+ ❯ tests/unit/validate-create-wish.test.ts:47:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/34]⎯
+
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · отклоняет паузу 0 ч
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · отклоняет паузу 12 ч
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · отклоняет паузу 25.5 ч
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V5 · отклоняет паузу 96 ч
+Error: T-001: validation is not implemented
+ ❯ validateCreateWish src/domain/validation/validate-create-wish.ts:4:9
+      2| 
+      3| export function validateCreateWish(_input: CreateWishInput): CreateWis…
+      4|   throw new Error('T-001: validation is not implemented');
+       |         ^
+      5| }
+      6| 
+ ❯ tests/unit/validate-create-wish.test.ts:53:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/34]⎯
+
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V6 · возвращает ошибки трёх полей за один вызов
+Error: T-001: validation is not implemented
+ ❯ validateCreateWish src/domain/validation/validate-create-wish.ts:4:9
+      2| 
+      3| export function validateCreateWish(_input: CreateWishInput): CreateWis…
+      4|   throw new Error('T-001: validation is not implemented');
+       |         ^
+      5| }
+      6| 
+ ❯ tests/unit/validate-create-wish.test.ts:59:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/34]⎯
+
+ FAIL  tests/unit/validate-create-wish.test.ts > ФТ-1 · ввод нового желания > V7 · сохраняет название и срок второго желания
+Error: T-001: validation is not implemented
+ ❯ validateCreateWish src/domain/validation/validate-create-wish.ts:4:9
+      2| 
+      3| export function validateCreateWish(_input: CreateWishInput): CreateWis…
+      4|   throw new Error('T-001: validation is not implemented');
+       |         ^
+      5| }
+      6| 
+ ❯ tests/unit/validate-create-wish.test.ts:66:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/34]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  34 failed (34)
+   Start at  22:09:00
+   Duration  411ms (transform 73ms, setup 0ms, import 109ms, tests 8ms, environment 0ms)
+
+
+Exit code: 1

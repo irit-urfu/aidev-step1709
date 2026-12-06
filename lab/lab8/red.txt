@@ -1,0 +1,121 @@
+
+> ne-pokupay-poka@0.1.0 test
+> vitest run tests/integration/create-wish.test.ts --reporter=verbose
+
+
+ RUN  v4.0.18 C:/Users/user/Desktop/вайб/aidev-step1709
+
+ × tests/integration/create-wish.test.ts > persists normalized fields across a new database connection 5ms
+   → T-002: not implemented
+ × tests/integration/create-wish.test.ts > rejects invalid input before touching time, UUID or storage 0ms
+   → T-002: not implemented
+ × tests/integration/create-wish.test.ts > keeps the original record on duplicate id 0ms
+   → T-002: not implemented
+ × tests/integration/create-wish.test.ts > preserves newer databases 4ms
+   → T-002: not implemented
+ × tests/integration/create-wish.test.ts > rejects an incompatible key path 2ms
+   → T-002: not implemented
+ × tests/integration/create-wish.test.ts > maps inaccessible storage to READ_FAILED 0ms
+   → T-002: not implemented
+ × tests/integration/create-wish.test.ts > gives concurrent creations distinct records 0ms
+   → T-002: not implemented
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/create-wish.test.ts > persists normalized fields across a new database connection
+Error: T-002: not implemented
+ ❯ createWish src/features/create/create-wish.ts:23:9
+     21| 
+     22| export async function createWish(input: CreateWishInput, deps?: Create…
+     23|   throw new Error('T-002: not implemented');
+       |         ^
+     24| }
+     25| 
+ ❯ tests/integration/create-wish.test.ts:31:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/integration/create-wish.test.ts > rejects invalid input before touching time, UUID or storage
+Error: T-002: not implemented
+ ❯ createWish src/features/create/create-wish.ts:23:9
+     21| 
+     22| export async function createWish(input: CreateWishInput, deps?: Create…
+     23|   throw new Error('T-002: not implemented');
+       |         ^
+     24| }
+     25| 
+ ❯ tests/integration/create-wish.test.ts:37:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/integration/create-wish.test.ts > keeps the original record on duplicate id
+Error: T-002: not implemented
+ ❯ createWish src/features/create/create-wish.ts:23:9
+     21| 
+     22| export async function createWish(input: CreateWishInput, deps?: Create…
+     23|   throw new Error('T-002: not implemented');
+       |         ^
+     24| }
+     25| 
+ ❯ tests/integration/create-wish.test.ts:44:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/integration/create-wish.test.ts > preserves newer databases
+Error: T-002: not implemented
+ ❯ createWish src/features/create/create-wish.ts:23:9
+     21| 
+     22| export async function createWish(input: CreateWishInput, deps?: Create…
+     23|   throw new Error('T-002: not implemented');
+       |         ^
+     24| }
+     25| 
+ ❯ tests/integration/create-wish.test.ts:52:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/integration/create-wish.test.ts > rejects an incompatible key path
+Error: T-002: not implemented
+ ❯ createWish src/features/create/create-wish.ts:23:9
+     21| 
+     22| export async function createWish(input: CreateWishInput, deps?: Create…
+     23|   throw new Error('T-002: not implemented');
+       |         ^
+     24| }
+     25| 
+ ❯ tests/integration/create-wish.test.ts:58:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/integration/create-wish.test.ts > maps inaccessible storage to READ_FAILED
+Error: T-002: not implemented
+ ❯ createWish src/features/create/create-wish.ts:23:9
+     21| 
+     22| export async function createWish(input: CreateWishInput, deps?: Create…
+     23|   throw new Error('T-002: not implemented');
+       |         ^
+     24| }
+     25| 
+ ❯ tests/integration/create-wish.test.ts:64:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/integration/create-wish.test.ts > gives concurrent creations distinct records
+Error: T-002: not implemented
+ ❯ createWish src/features/create/create-wish.ts:23:9
+     21| 
+     22| export async function createWish(input: CreateWishInput, deps?: Create…
+     23|   throw new Error('T-002: not implemented');
+       |         ^
+     24| }
+     25| 
+ ❯ tests/integration/create-wish.test.ts:69:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  17:11:09
+   Duration  456ms (transform 100ms, setup 0ms, import 207ms, tests 14ms, environment 0ms)
+
