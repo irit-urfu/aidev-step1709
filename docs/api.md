@@ -45,3 +45,6 @@ Clock внедряется в реализацию; пользовательск
 
 ## Общая граница хранения
 `WishRepository` предоставляет `readAll(): Promise<Result<Wish[]>>`, `read(id): Promise<Result<Wish>>`, `insert(wish): Promise<Result<Wish>>`, `resolve(id, decision, now): Promise<Result<Wish>>`. insert не перезаписывает существующий id (WRITE_FAILED); resolve выполняет все проверки и обновление атомарно. Реализация — Б-1; тестовый адаптер с тем же контрактом доступен Б-2/Б-3. Методы домена listActive/history фильтруют readAll; decide делегирует resolve. Точные типы Result/Wish общие, не копируются между блоками.
+
+## Использование create в форме
+При VALIDATION интерфейс связывает fields с полями. WRITE_FAILED сохраняет черновик на форме. READ_FAILED и STORAGE_INVALID возвращают на старт с соответствующим сообщением и возможностью заново открыть черновик. Успех возвращает сохранённое Wish, по которому отображается подтверждение.
