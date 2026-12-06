@@ -1,0 +1,23 @@
+
+> ne-pokupay-poka@0.1.0 e2e
+> playwright test
+
+[WebServer] (node:11624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:9048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:6744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:17388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\browser\create.pw.ts:30:1 › A1: errors, focus, no write (582ms)
+  ok 2 tests\browser\create.pw.ts:39:1 › A2: cancel discards draft (419ms)
+  ok 3 tests\browser\create.pw.ts:46:1 › A3: one durable boundary record after two submits (495ms)
+  ok 4 tests\browser\create.pw.ts:59:1 › A4: write failure then retry (440ms)
+  ok 5 tests\browser\create.pw.ts:74:3 › A5: draft survives read (330ms)
+  ok 6 tests\browser\create.pw.ts:74:3 › A5: draft survives version (384ms)
+
+  6 passed (8.6s)
