@@ -4,7 +4,8 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import './style.css';
 import logo from '../../lab/lab6/images/logo.svg';
-import { createWish, type NewWish } from '../features/create/create-wish';
+import { Catalog } from './Catalog';
+import { createWish } from '../features/create/create-wish';
 import type { ValidationFields } from '../contracts/create-wish';
 
 const empty = { title: '', price: '', waitHours: 48 };
@@ -17,20 +18,21 @@ const texts = {
   STORAGE_INVALID: 'Данные этого браузера повреждены или имеют неподдерживаемую версию. Не очищайте их, если хотите сохранить желания',
 };
 const local = 'Желания хранятся только в этом браузере. Очистка данных сайта удалит их';
-const money = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB' });
+
 
 function App() {
-  const [form, showForm] = useState(location.hash === '#/new');
+  const [route,setRoute]=useState(location.hash);
+  const form=route==='#/new';
   const [draft, setDraft] = useState(empty);
   const [errors, setErrors] = useState<ValidationFields>({});
   const [notice, setNotice] = useState('');
-  const [saved, setSaved] = useState<NewWish>();
+
   const [busy, setBusy] = useState(false);
   const locked = useRef(false);
   const titleRef = useRef<HTMLInputElement>(null);
   const priceRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    const navigate = () => { showForm(location.hash === '#/new'); setErrors({}); };
+    const navigate = () => { setRoute(location.hash); setErrors({}); };
     window.addEventListener('hashchange', navigate);
     return () => window.removeEventListener('hashchange', navigate);
   }, []);
@@ -44,7 +46,7 @@ function App() {
     try {
       const result = await createWish(draft);
       if (result.ok) {
-        setSaved(result.value);
+
         setDraft(empty);
         location.hash = '/';
       } else if (result.error.code === 'VALIDATION') {
@@ -74,11 +76,7 @@ function App() {
         <button type="submit">{busy?'Сохраняем…':'Поставить на паузу'}</button>
         <button className="secondary" type="button" onClick={()=>{setDraft(empty);setNotice('');location.hash='/';}}>Отмена</button>
       </fieldset></form></section> :
-      <section><h1>Желания на паузе</h1>
-        {notice && <p className="error" role="alert">{notice}</p>}
-        {saved && <article role="status"><small>Желание сохранено</small><h2>{saved.title}</h2><strong>{money.format(saved.priceKopecks/100)}</strong></article>}
-        <a className="action" href="#/new" onClick={()=>setNotice('')}>Отложить желание</a>
-        <p className="note">{local}</p></section>}
+      <Catalog key={route} route={route} notice={notice} onNew={()=>setNotice('')}/>}
   </div>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);
