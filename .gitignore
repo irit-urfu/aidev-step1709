@@ -2,3 +2,10 @@ node_modules/
 .env
 __pycache__/
 .venv/
+.env.*
+!.env.example
+*.key
+*.pem
+dist/
+test-results/
+playwright-report/
