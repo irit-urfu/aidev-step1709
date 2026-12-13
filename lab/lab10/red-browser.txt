@@ -1,0 +1,67 @@
+
+> ne-pokupay-poka@0.1.0 e2e
+> playwright test lifecycle.pw.ts
+
+[WebServer] (node:20872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25448) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:6968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:21724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\browser\lifecycle.pw.ts:3:1 › create, wait, decide, reload and return to history (3.7s)
+(node:22668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\browser\lifecycle.pw.ts:20:1 › unknown wish and empty history (3.4s)
+
+
+  1) tests\browser\lifecycle.pw.ts:3:1 › create, wait, decide, reload and return to history ────────
+
+    TimeoutError: locator.click: Timeout 3000ms exceeded.
+    Call log:
+      - waiting for getByRole('link', { name: /Лампа/ })
+
+
+       7 |   await page.getByLabel('Цена, ₽').fill('10,51');
+       8 |   await page.getByRole('button',{name:'Поставить на паузу'}).click();
+    >  9 |   await page.getByRole('link',{name:/Лампа/}).click({timeout:3000});
+         |                                               ^
+      10 |   await expect(page.getByRole('button',{name:'Откажусь'})).toBeDisabled();
+      11 |   await page.clock.fastForward(48*3600000);
+      12 |   await page.getByRole('button',{name:'Откажусь'}).click();
+        at C:\Users\user\Desktop\вайб\aidev-step1709\tests\browser\lifecycle.pw.ts:9:47
+
+    Error Context: test-results\lifecycle.pw.ts-create-wai-d8be9-eload-and-return-to-history\error-context.md
+
+  2) tests\browser\lifecycle.pw.ts:20:1 › unknown wish and empty history ───────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Желание не найдено')
+    Expected: visible
+    Timeout: 3000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Желание не найдено') with timeout 3000ms
+      - waiting for getByText('Желание не найдено')
+
+
+      20 | test('unknown wish and empty history',async ({page})=>{
+      21 |   await page.goto('/#/wish/missing');
+    > 22 |   await expect(page.getByText('Желание не найдено')).toBeVisible({timeout:3000});
+         |                                                      ^
+      23 |   await page.getByRole('link',{name:'История',exact:true}).click();
+      24 |   await expect(page.getByText('Решений пока нет')).toBeVisible();
+      25 | });
+        at C:\Users\user\Desktop\вайб\aidev-step1709\tests\browser\lifecycle.pw.ts:22:54
+
+    Error Context: test-results\lifecycle.pw.ts-unknown-wish-and-empty-history\error-context.md
+
+  2 failed
+    tests\browser\lifecycle.pw.ts:3:1 › create, wait, decide, reload and return to history ─────────
+    tests\browser\lifecycle.pw.ts:20:1 › unknown wish and empty history ────────────────────────────
