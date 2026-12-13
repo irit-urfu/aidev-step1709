@@ -1,0 +1,45 @@
+
+> ne-pokupay-poka@0.1.0 e2e
+> playwright test recovery.pw.ts
+
+[WebServer] (node:19004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:5548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\browser\recovery.pw.ts:3:1 › confirmation, failed decision, retry, focus and narrow long title (5.6s)
+
+
+  1) tests\browser\recovery.pw.ts:3:1 › confirmation, failed decision, retry, focus and narrow long title 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('status')
+    Expected substring: "Желание сохранено"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+
+
+       9 |   await page.getByLabel('Цена, ₽').fill('12,34');
+      10 |   await page.getByRole('button',{name:'Поставить на паузу'}).click();
+    > 11 |   await expect(page.getByRole('status')).toContainText('Желание сохранено');
+         |                                          ^
+      12 |   await page.getByRole('link',{name:title}).click();
+      13 |   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      14 |   await page.clock.setSystemTime(new Date('2026-12-03T10:00:01Z'));
+        at C:\Users\user\Desktop\вайб\aidev-step1709\tests\browser\recovery.pw.ts:11:42
+
+    Error Context: test-results\recovery.pw.ts-confirmatio-7ff1f-focus-and-narrow-long-title\error-context.md
+
+  1 failed
+    tests\browser\recovery.pw.ts:3:1 › confirmation, failed decision, retry, focus and narrow long title 
