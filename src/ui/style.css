@@ -144,3 +144,4 @@ nav { display: flex; align-items: center; gap: .75rem; margin-top: 12px; }
 section a:not(.action) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; max-width: 100%; color: #315648; }
 article a { overflow-wrap: anywhere; }
 article button + button { margin-top: .5rem; }
+p[role=status] { overflow-wrap: anywhere; }

@@ -66,7 +66,7 @@ export function Catalog({route,notice,confirmation,onNew}:{confirmation:string;r
     {problem?<div role="alert" className="error">{problem}
       {problem===messages.READ_FAILED && <button onClick={()=>{onNew();refresh(n=>n+1);}}>Повторить</button>}
       {id && <a href="#/">К желаниям</a>}</div>:
-     !data?<p role="status">Загружаем…</p>:
+     !data?<p aria-live={confirmation ? 'off' : 'polite'}>Загружаем…</p>:
      w?<article><strong>{money.format(w.priceKopecks/100)}</strong>
        <p>Создано {date.format(w.createdAt)}</p><p>Пауза до {date.format(w.readyAt)}</p>
        {w.decision?<><h2>{outcome(w)}</h2><p>{date.format(w.decidedAt!)}</p>{w.decision==='bought'&&<p>Покупка в сервисе не совершается</p>}<a href="#/history">В историю</a></>:
