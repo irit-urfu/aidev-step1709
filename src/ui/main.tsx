@@ -25,6 +25,7 @@ function App() {
   const form=route==='#/new';
   const [draft, setDraft] = useState(empty);
   const [errors, setErrors] = useState<ValidationFields>({});
+  const [confirmation,setConfirmation]=useState('');
   const [notice, setNotice] = useState('');
 
   const [busy, setBusy] = useState(false);
@@ -32,7 +33,7 @@ function App() {
   const titleRef = useRef<HTMLInputElement>(null);
   const priceRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    const navigate = () => { setRoute(location.hash); setErrors({}); };
+    const navigate = () => { setRoute(location.hash); setErrors({}); if(location.hash!=='#/'){setNotice('');setConfirmation('');} };
     window.addEventListener('hashchange', navigate);
     return () => window.removeEventListener('hashchange', navigate);
   }, []);
@@ -46,6 +47,7 @@ function App() {
     try {
       const result = await createWish(draft);
       if (result.ok) {
+        setConfirmation('Желание сохранено: '+result.value.title);
 
         setDraft(empty);
         location.hash = '/';
@@ -76,7 +78,7 @@ function App() {
         <button type="submit">{busy?'Сохраняем…':'Поставить на паузу'}</button>
         <button className="secondary" type="button" onClick={()=>{setDraft(empty);setNotice('');location.hash='/';}}>Отмена</button>
       </fieldset></form></section> :
-      <Catalog key={route} route={route} notice={notice} onNew={()=>setNotice('')}/>}
+      <Catalog confirmation={confirmation} key={route} route={route} notice={notice} onNew={()=>setNotice('')}/>}
   </div>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);

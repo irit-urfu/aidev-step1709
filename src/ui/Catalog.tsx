@@ -9,7 +9,7 @@ const messages={
   WRITE_FAILED:'Не удалось сохранить. Данные не изменены. Попробуйте ещё раз',
   ALREADY_DECIDED:'Решение уже принято. Обновите карточку',TOO_EARLY:'Пауза ещё не закончилась',VALIDATION:'Недопустимое решение',
 };
-export function Catalog({route,notice,onNew}:{route:string;notice:string;onNew:()=>void}) {
+export function Catalog({route,notice,confirmation,onNew}:{confirmation:string;route:string;notice:string;onNew:()=>void}) {
   const match=/^#\/wish\/([^/?]+)(\?from=history)?$/.exec(route);
   const id=match?.[1];
   const history=route==='#/history';
@@ -49,7 +49,8 @@ export function Catalog({route,notice,onNew}:{route:string;notice:string;onNew:(
       const r=await wishApi(indexedDB,Date.now).decide(id,choice);
       if(r.ok)setData([r.value]);
       else if(r.error.code==='WRITE_FAILED'||r.error.code==='ALREADY_DECIDED')setDecisionError(messages[r.error.code]);
-      else refresh(n=>n+1);
+      else if(r.error.code==='TOO_EARLY')refresh(n=>n+1);
+      else setError(messages[r.error.code]);
     } catch {setDecisionError(messages.WRITE_FAILED);}
     finally{lock.current=false;setBusy(false);}
   }
@@ -60,7 +61,8 @@ export function Catalog({route,notice,onNew}:{route:string;notice:string;onNew:(
     <nav><a href="#/">Желания</a> · <a href="#/history">История</a></nav>
     {id && <a href={match?.[2]?'#/history':'#/'}>Назад</a>}
     <h1>{id?w?.title||'Желание':history?'Решения':'Желания на паузе'}</h1>
-    {!history&&!id && <><a className="action" href="#/new" onClick={onNew}>Отложить желание</a><p className="note">Желания хранятся только в этом браузере. Очистка данных сайта удалит их</p></>}
+    {confirmation && !id && !history && <p role="status">{confirmation}</p>}
+    {!history&&!id && <>{(notice || error!==messages.STORAGE_INVALID) && <a className="action" href="#/new" onClick={onNew}>Отложить желание</a>}<p className="note">Желания хранятся только в этом браузере. Очистка данных сайта удалит их</p></>}
     {problem?<div role="alert" className="error">{problem}
       {problem===messages.READ_FAILED && <button onClick={()=>{onNew();refresh(n=>n+1);}}>Повторить</button>}
       {id && <a href="#/">К желаниям</a>}</div>:

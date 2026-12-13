@@ -11,8 +11,8 @@ function valid(w: Wish): boolean {
     w.title===w.title.trim() && Array.from(w.title).length>=1 && Array.from(w.title).length<=100 &&
     Number.isInteger(w.priceKopecks) && w.priceKopecks>=1 && w.priceKopecks<=99999999 &&
     [24,48,72].includes(w.waitHours) && Number.isSafeInteger(w.createdAt) && w.createdAt>=0 &&
-    w.readyAt===w.createdAt+w.waitHours*3600000 && (w.decision===null ? w.decidedAt===null :
-      (w.decision==='bought'||w.decision==='declined') && Number.isSafeInteger(w.decidedAt) && w.decidedAt>=w.readyAt);
+    Number.isFinite(new Date(w.readyAt).getTime()) && w.readyAt===w.createdAt+w.waitHours*3600000 && (w.decision===null ? w.decidedAt===null :
+      (w.decision==='bought'||w.decision==='declined') && Number.isSafeInteger(w.decidedAt) && Number.isFinite(new Date(w.decidedAt).getTime()) && w.decidedAt>=w.readyAt);
 }
 function byId(a:Wish,b:Wish) {return a.id<b.id?-1:Number(a.id>b.id);}
 export function wishApi(database: IDBFactory, now:()=>number) {
@@ -58,7 +58,9 @@ export function wishApi(database: IDBFactory, now:()=>number) {
     },
     decide(id:string,decision:Decision) {
       return run<Wish>(true,(store,done)=>{
-        const req=store.get(id);
+        let req:IDBRequest;
+        try { req=store.get(id); } catch { done(fail('READ_FAILED')); return; }
+        req.onerror=event=>{event.preventDefault();done(fail('READ_FAILED'));};
         req.onsuccess=()=>{
           const w:Wish=req.result;
           if(!['bought','declined'].includes(decision))return done(fail('VALIDATION'));
