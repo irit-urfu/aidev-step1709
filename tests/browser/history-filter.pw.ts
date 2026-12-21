@@ -103,3 +103,43 @@ test('shows the existing read error and recovers the filter on retry', async ({p
   await expect(page.getByText('Решений пока нет')).toBeVisible();
   await expect(page.getByText('Нет решений с таким исходом')).toHaveCount(0);
 });
+
+test('switches modes with the keyboard and keeps the ID order for tied dates', async ({page}) => {
+  await openHistory(page, decisions.map(item => ({...item, decidedAt:4*day})));
+  const filter = page.getByRole('combobox',{name:'Фильтр по решению'});
+  const cards = page.locator('article a h2');
+  await expect(cards).toHaveText(['Книга', 'Наушники', 'Лампа']);
+  await page.getByRole('link',{name:'История', exact:true}).focus();
+  await page.keyboard.press('Tab');
+  await expect(filter).toBeFocused();
+  for (const {key, label, titles} of [
+    {key:'ArrowDown', label:'Куплю', titles:['Лампа']},
+    {key:'ArrowDown', label:'Откажусь', titles:['Книга', 'Наушники']},
+    {key:'Home', label:'Все', titles:['Книга', 'Наушники', 'Лампа']},
+  ]) {
+    await page.keyboard.press(key);
+    await page.keyboard.press('Enter');
+    await expect(filter.locator('option:checked')).toHaveText(label);
+    await expect(cards).toHaveText(titles);
+  }
+});
+
+test('reads existing decisions after a failed open and filters the recovered history', async ({page}) => {
+  await openHistory(page);
+  await expect(page.getByRole('link',{name:'Книга'})).toBeVisible();
+  await page.addInitScript(() => {
+    const open = IDBFactory.prototype.open;
+    IDBFactory.prototype.open = function () {
+      IDBFactory.prototype.open = open;
+      throw new Error('test read failure');
+    };
+  });
+  await page.reload();
+  await expect(page.getByRole('alert')).toContainText('Не удалось прочитать данные');
+  await expect(page.locator('article a')).toHaveCount(0);
+  await page.getByRole('button',{name:'Повторить'}).click();
+  await expect(page.locator('article a h2')).toHaveText(['Наушники', 'Лампа', 'Книга']);
+  await page.getByRole('combobox',{name:'Фильтр по решению'}).selectOption({label:'Куплю'});
+  await expect(page.locator('article a h2')).toHaveText(['Лампа']);
+  await expect(page.locator('article').filter({hasText:'Сумма отказов'})).toContainText('13,34');
+});
