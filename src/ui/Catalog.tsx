@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {wishApi,type Wish,type Decision} from '../storage/wishes';
+type HistoryFilter = 'all' | Decision;
 const money=new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB'});
 const date=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
 const outcome=(w:Wish)=>w.decision==='bought'?'Решение: куплю':'Решение: откажусь';
@@ -15,6 +16,7 @@ export function Catalog({route,notice,confirmation,onNew}:{confirmation:string;r
   const history=route==='#/history';
   const [data,setData]=useState<Wish[]>();
   const [total,setTotal]=useState(0);
+  const [historyFilter,setHistoryFilter]=useState<HistoryFilter>('all');
   const [error,setError]=useState('');
   const [decisionError,setDecisionError]=useState('');
   const [busy,setBusy]=useState(false);
@@ -57,6 +59,9 @@ export function Catalog({route,notice,confirmation,onNew}:{confirmation:string;r
   const w=id?data?.[0]:undefined;
   const ready=w && Date.now()>=w.readyAt;
   const problem=notice||error;
+  const visibleItems = history && historyFilter!=='all'
+    ? data?.filter(item=>item.decision===historyFilter)
+    : data;
   return <section>
     <nav><a href="#/">Желания</a> · <a href="#/history">История</a></nav>
     {id && <a href={match?.[2]?'#/history':'#/'}>Назад</a>}
@@ -76,8 +81,17 @@ export function Catalog({route,notice,confirmation,onNew}:{confirmation:string;r
        <><button disabled={!ready||busy} onClick={()=>decide('bought')}>Куплю</button><button disabled={!ready||busy} onClick={()=>decide('declined')}>Откажусь</button></>}</>}
      </article>:<>
        {history && <article><h2>Сумма отказов</h2><strong>{money.format(total/100)}</strong><p>Это цены желаний, от которых вы отказались, а не подтверждённая экономия</p></article>}
+       {history && <div className="history-filter">
+         <label htmlFor="history-decision">Фильтр по решению</label>
+         <select id="history-decision" value={historyFilter} onChange={event=>setHistoryFilter(event.currentTarget.value as HistoryFilter)}>
+           <option value="all">Все</option>
+           <option value="bought">Куплю</option>
+           <option value="declined">Откажусь</option>
+         </select>
+       </div>}
        {!data.length && <p>{history?'Решений пока нет':'Пока ничего не хочется отложить'}</p>}
-       {data.map(item=><article key={item.id}><a href={'#/wish/'+encodeURIComponent(item.id)+(history?'?from=history':'')}><h2>{item.title}</h2></a><strong>{money.format(item.priceKopecks/100)}</strong>
+       {data.length>0 && visibleItems?.length===0 && <p role="status">Нет решений с таким исходом</p>}
+       {visibleItems?.map(item=><article key={item.id}><a href={'#/wish/'+encodeURIComponent(item.id)+(history?'?from=history':'')}><h2>{item.title}</h2></a><strong>{money.format(item.priceKopecks/100)}</strong>
        <p>{history?outcome(item):Date.now()>=item.readyAt?'Можно решить':'Пауза ещё не закончилась'}</p><small>{date.format(item.decidedAt??item.readyAt)}</small></article>)}
      </>}
   </section>;

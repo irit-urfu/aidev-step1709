@@ -64,7 +64,7 @@ label,legend {
   margin-top: 12px;
 }
 
-input:not([type=radio]),button,.action {
+input:not([type=radio]),select,button,.action {
   font: inherit;
   border: 1px solid #8a8373;
   border-radius: 10px;
@@ -83,6 +83,12 @@ input:not([type=radio]),button,.action {
 
 .pause input {
   accent-color: #315648;
+}
+
+.history-filter {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
 }
 
 button,.action {
