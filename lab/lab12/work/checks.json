@@ -1,6 +1,6 @@
 {
   "task": "work",
-  "stage": "after-a",
+  "stage": "package",
   "attempt": 1,
   "passed": true,
   "checks": [
@@ -23,6 +23,12 @@
       "errors": []
     },
     {
+      "name": "tests",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
       "name": "steps",
       "passed": true,
       "skipped": false,
@@ -32,6 +38,12 @@
       "name": "sensitive",
       "passed": true,
       "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "invisible",
+      "passed": true,
+      "skipped": true,
       "errors": []
     },
     {
@@ -45,9 +57,20 @@
       "passed": true,
       "skipped": false,
       "errors": []
+    },
+    {
+      "name": "worktree",
+      "passed": true,
+      "skipped": false,
+      "errors": []
     }
   ],
   "instruments": {
     "sensitive": "patterns"
+  },
+  "approval": {
+    "approved_by": "Step1709",
+    "approved_at": "2026-12-27",
+    "reason": "ДЗ 12 требует названия коммита со словом методике и отчёт о работе агентов"
   }
 }

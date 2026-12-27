@@ -2,45 +2,73 @@
   {
     "step": "0",
     "status": "done",
-    "evidence": "runs\\after-a.json",
+    "evidence": "runs\\package.json",
     "exit_code": 0,
-    "command": "checks/run.py next --stage after-a",
-    "sha": "b94caf006257529b9a573483c34069658782c091"
+    "command": "checks/run.py next --stage package",
+    "sha": "1db6bbe2709cdc3616af200ad4d8f0755f6df93f"
   },
   {
     "step": "A",
     "status": "done",
-    "evidence": "runs\\after-a.json",
+    "evidence": "runs\\package.json",
     "exit_code": 0,
-    "command": "checks/run.py next --stage after-a",
-    "sha": "b94caf006257529b9a573483c34069658782c091"
+    "command": "checks/run.py next --stage package",
+    "sha": "1db6bbe2709cdc3616af200ad4d8f0755f6df93f"
   },
   {
     "step": "B",
-    "status": "pending"
+    "status": "done",
+    "evidence": "runs\\package.json",
+    "exit_code": 0,
+    "command": "checks/run.py next --stage package",
+    "sha": "1db6bbe2709cdc3616af200ad4d8f0755f6df93f"
   },
   {
     "step": "V",
-    "status": "pending"
+    "status": "done",
+    "evidence": "runs\\package.json",
+    "exit_code": 0,
+    "command": "checks/run.py next --stage package",
+    "sha": "1db6bbe2709cdc3616af200ad4d8f0755f6df93f"
   },
   {
     "step": "G",
-    "status": "pending"
+    "status": "done",
+    "evidence": "runs\\package.json",
+    "exit_code": 0,
+    "command": "checks/run.py next --stage package",
+    "sha": "1db6bbe2709cdc3616af200ad4d8f0755f6df93f"
   },
   {
     "step": "D",
-    "status": "pending"
+    "status": "done",
+    "evidence": "runs\\package.json",
+    "exit_code": 0,
+    "command": "checks/run.py next --stage package",
+    "sha": "1db6bbe2709cdc3616af200ad4d8f0755f6df93f"
   },
   {
     "step": "E",
-    "status": "pending"
+    "status": "done",
+    "evidence": "runs\\package.json",
+    "exit_code": 0,
+    "command": "checks/run.py next --stage package",
+    "sha": "1db6bbe2709cdc3616af200ad4d8f0755f6df93f"
   },
   {
     "step": "J",
-    "status": "pending"
+    "status": "done",
+    "evidence": "runs\\package.json",
+    "command": "checks/run.py next --stage package",
+    "sha": "1db6bbe2709cdc3616af200ad4d8f0755f6df93f",
+    "exit_code": 0
   },
   {
     "step": "Z",
-    "status": "pending"
+    "status": "done",
+    "evidence": "runs\\package.json",
+    "exit_code": 0,
+    "command": "checks/run.py next --stage package",
+    "sha": "1db6bbe2709cdc3616af200ad4d8f0755f6df93f"
   }
 ]

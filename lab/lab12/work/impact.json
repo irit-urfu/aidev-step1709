@@ -85,6 +85,12 @@
     "lab/lab12/work/runs/after-e.xml",
     "lab/lab12/work/runs/package.json",
     "lab/lab12/work/runs/package.xml",
-    ".gitattributes"
+    ".gitattributes",
+    "lab/lab12/work/ready-1440-off.png",
+    "lab/lab12/work/ready-390-off.png",
+    "lab/lab12/work/ready-360-off.png",
+    "lab/lab12/work/ready-390-on.png",
+    "lab/lab12/work/ready-360-on.png",
+    "lab/lab12/work/ready-1440-on.png"
   ]
 }
