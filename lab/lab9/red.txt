@@ -1,0 +1,190 @@
+
+> ne-pokupay-poka@0.1.0 e2e
+> playwright test
+
+[WebServer] (node:7768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:17916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:23308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:26444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\browser\create.pw.ts:30:1 › A1: errors, focus, no write (2.5s)
+(node:17932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\browser\create.pw.ts:39:1 › A2: cancel discards draft (2.4s)
+(node:16328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\browser\create.pw.ts:46:1 › A3: one durable boundary record after two submits (2.4s)
+(node:22908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 tests\browser\create.pw.ts:59:1 › A4: write failure then retry (2.5s)
+(node:22152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 tests\browser\create.pw.ts:74:3 › A5: draft survives read (2.6s)
+(node:18864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  6 tests\browser\create.pw.ts:74:3 › A5: draft survives version (2.7s)
+
+
+  1) tests\browser\create.pw.ts:30:1 › A1: errors, focus, no write ─────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('link', { name: 'Отложить желание' })
+    Expected: visible
+    Timeout: 2000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('link', { name: 'Отложить желание' }) with timeout 2000ms
+      - waiting for getByRole('link', { name: 'Отложить желание' })
+
+
+      25 | test.beforeEach(async ({page}) => {
+      26 |   await page.goto('/');
+    > 27 |   await expect(start(page)).toBeVisible({timeout:2000});
+         |                             ^
+      28 |   await start(page).click();
+      29 | });
+      30 | test('A1: errors, focus, no write', async ({page}) => {
+        at C:\Users\user\Desktop\вайб\aidev-step1709\tests\browser\create.pw.ts:27:29
+
+    Error Context: test-results\create.pw.ts-A1-errors-focus-no-write\error-context.md
+
+  2) tests\browser\create.pw.ts:39:1 › A2: cancel discards draft ───────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('link', { name: 'Отложить желание' })
+    Expected: visible
+    Timeout: 2000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('link', { name: 'Отложить желание' }) with timeout 2000ms
+      - waiting for getByRole('link', { name: 'Отложить желание' })
+
+
+      25 | test.beforeEach(async ({page}) => {
+      26 |   await page.goto('/');
+    > 27 |   await expect(start(page)).toBeVisible({timeout:2000});
+         |                             ^
+      28 |   await start(page).click();
+      29 | });
+      30 | test('A1: errors, focus, no write', async ({page}) => {
+        at C:\Users\user\Desktop\вайб\aidev-step1709\tests\browser\create.pw.ts:27:29
+
+    Error Context: test-results\create.pw.ts-A2-cancel-discards-draft\error-context.md
+
+  3) tests\browser\create.pw.ts:46:1 › A3: one durable boundary record after two submits ───────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('link', { name: 'Отложить желание' })
+    Expected: visible
+    Timeout: 2000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('link', { name: 'Отложить желание' }) with timeout 2000ms
+      - waiting for getByRole('link', { name: 'Отложить желание' })
+
+
+      25 | test.beforeEach(async ({page}) => {
+      26 |   await page.goto('/');
+    > 27 |   await expect(start(page)).toBeVisible({timeout:2000});
+         |                             ^
+      28 |   await start(page).click();
+      29 | });
+      30 | test('A1: errors, focus, no write', async ({page}) => {
+        at C:\Users\user\Desktop\вайб\aidev-step1709\tests\browser\create.pw.ts:27:29
+
+    Error Context: test-results\create.pw.ts-A3-one-durabl-0af73-ry-record-after-two-submits\error-context.md
+
+  4) tests\browser\create.pw.ts:59:1 › A4: write failure then retry ────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('link', { name: 'Отложить желание' })
+    Expected: visible
+    Timeout: 2000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('link', { name: 'Отложить желание' }) with timeout 2000ms
+      - waiting for getByRole('link', { name: 'Отложить желание' })
+
+
+      25 | test.beforeEach(async ({page}) => {
+      26 |   await page.goto('/');
+    > 27 |   await expect(start(page)).toBeVisible({timeout:2000});
+         |                             ^
+      28 |   await start(page).click();
+      29 | });
+      30 | test('A1: errors, focus, no write', async ({page}) => {
+        at C:\Users\user\Desktop\вайб\aidev-step1709\tests\browser\create.pw.ts:27:29
+
+    Error Context: test-results\create.pw.ts-A4-write-failure-then-retry\error-context.md
+
+  5) tests\browser\create.pw.ts:74:3 › A5: draft survives read ─────────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('link', { name: 'Отложить желание' })
+    Expected: visible
+    Timeout: 2000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('link', { name: 'Отложить желание' }) with timeout 2000ms
+      - waiting for getByRole('link', { name: 'Отложить желание' })
+
+
+      25 | test.beforeEach(async ({page}) => {
+      26 |   await page.goto('/');
+    > 27 |   await expect(start(page)).toBeVisible({timeout:2000});
+         |                             ^
+      28 |   await start(page).click();
+      29 | });
+      30 | test('A1: errors, focus, no write', async ({page}) => {
+        at C:\Users\user\Desktop\вайб\aidev-step1709\tests\browser\create.pw.ts:27:29
+
+    Error Context: test-results\create.pw.ts-A5-draft-survives-read\error-context.md
+
+  6) tests\browser\create.pw.ts:74:3 › A5: draft survives version ──────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('link', { name: 'Отложить желание' })
+    Expected: visible
+    Timeout: 2000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('link', { name: 'Отложить желание' }) with timeout 2000ms
+      - waiting for getByRole('link', { name: 'Отложить желание' })
+
+
+      25 | test.beforeEach(async ({page}) => {
+      26 |   await page.goto('/');
+    > 27 |   await expect(start(page)).toBeVisible({timeout:2000});
+         |                             ^
+      28 |   await start(page).click();
+      29 | });
+      30 | test('A1: errors, focus, no write', async ({page}) => {
+        at C:\Users\user\Desktop\вайб\aidev-step1709\tests\browser\create.pw.ts:27:29
+
+    Error Context: test-results\create.pw.ts-A5-draft-survives-version\error-context.md
+
+  6 failed
+    tests\browser\create.pw.ts:30:1 › A1: errors, focus, no write ──────────────────────────────────
+    tests\browser\create.pw.ts:39:1 › A2: cancel discards draft ────────────────────────────────────
+    tests\browser\create.pw.ts:46:1 › A3: one durable boundary record after two submits ────────────
+    tests\browser\create.pw.ts:59:1 › A4: write failure then retry ─────────────────────────────────
+    tests\browser\create.pw.ts:74:3 › A5: draft survives read ──────────────────────────────────────
+    tests\browser\create.pw.ts:74:3 › A5: draft survives version ───────────────────────────────────

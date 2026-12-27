@@ -1,0 +1,17 @@
+13th Gen Intel(R) Core(TM) i5-1335U
+Edge 159.0.4402.78
+false | 16px | 2px solid rgb(49, 86, 72) | 2px | 8.22 | 48
+true | 16px | 2px solid rgb(49, 86, 72) | 2px | 8.22 | 48
+measure exit=0
+npm run typecheck exit=0
+> tsc --noEmit
+npm test exit=0
+ Test Files  5 passed (5)
+      Tests  46 passed (46)
+npm run build exit=0
+✓ built in 666ms
+npm run e2e exit=0
+list p95 ms = 61.5
+history p95 ms = 60.9
+  ok 21 tests\browser\recovery.pw.ts:3:1 › confirmation, failed decision, retry, focus and narrow long title (712ms)
+  21 passed (28.7s)

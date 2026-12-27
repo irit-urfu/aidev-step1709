@@ -1,0 +1,47 @@
+
+> ne-pokupay-poka@0.1.0 test
+> vitest run tests/integration/lifecycle.test.ts
+
+
+ RUN  v4.0.18 C:/Users/user/Desktop/вайб/aidev-step1709
+
+ ❯ tests/integration/lifecycle.test.ts (2 tests | 2 failed) 9ms
+   × orders records, enforces deadline and first decision, sums declined only 7ms
+   × rejects malformed stored rows without treating them as empty 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/lifecycle.test.ts > orders records, enforces deadline and first decision, sums declined only
+Error: not implemented
+ ❯ missing src/storage/wishes.ts:6:57
+      4| export type Result<T> = {ok:true; value:T}|{ok:false; error:{code:'REA…
+      5| export function wishApi(database: IDBFactory, now:()=>number) {
+      6|   async function missing<T>():Promise<Result<T>> {throw new Error('not…
+       |                                                         ^
+      7|   return {listActive:()=>missing<Wish[]>(),get:(_id:string)=>missing<W…
+      8| }
+ ❯ Object.listActive src/storage/wishes.ts:7:26
+ ❯ tests/integration/lifecycle.test.ts:14:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/lifecycle.test.ts > rejects malformed stored rows without treating them as empty
+Error: not implemented
+ ❯ missing src/storage/wishes.ts:6:57
+      4| export type Result<T> = {ok:true; value:T}|{ok:false; error:{code:'REA…
+      5| export function wishApi(database: IDBFactory, now:()=>number) {
+      6|   async function missing<T>():Promise<Result<T>> {throw new Error('not…
+       |                                                         ^
+      7|   return {listActive:()=>missing<Wish[]>(),get:(_id:string)=>missing<W…
+      8| }
+ ❯ Object.history src/storage/wishes.ts:7:139
+ ❯ tests/integration/lifecycle.test.ts:35:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  17:34:43
+   Duration  317ms (transform 87ms, setup 0ms, import 147ms, tests 9ms, environment 0ms)
+
