@@ -1,0 +1,25 @@
+npm run typecheck exit=0
+> tsc --noEmit
+npm test exit=0
+ Test Files  5 passed (5)
+      Tests  46 passed (46)
+npm run build exit=0
+✓ built in 1.13s
+npm run e2e exit=1
+list p95 ms = 68.5
+history p95 ms = 72.9
+  ok 21 tests\browser\recovery.pw.ts:3:1 › confirmation, failed decision, retry, focus and narrow long title (703ms)
+  1 failed
+  20 passed (41.3s)
+npm run typecheck exit=0
+> tsc --noEmit
+npm test exit=0
+ Test Files  5 passed (5)
+      Tests  46 passed (46)
+npm run build exit=0
+✓ built in 1.11s
+npm run e2e exit=0
+list p95 ms = 62
+history p95 ms = 62.2
+  ok 21 tests\browser\recovery.pw.ts:3:1 › confirmation, failed decision, retry, focus and narrow long title (695ms)
+  21 passed (36.0s)

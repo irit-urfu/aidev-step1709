@@ -1,0 +1,15 @@
+{
+  "commands": [
+    {
+      "command": "node --version"
+    },
+    {
+      "command": "npm.cmd run typecheck"
+    },
+    {
+      "command": "npm.cmd test"
+    }
+  ],
+  "setup": "npm ci --no-audit --no-fund",
+  "isolation": "Playwright localhost:4173, новый контекст на тест, автоматическое закрытие"
+}

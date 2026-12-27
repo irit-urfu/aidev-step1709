@@ -1,0 +1,96 @@
+{
+  "route": "pipelines/change.md",
+  "overlay": "brownfield",
+  "answers": [
+    {
+      "question": "1",
+      "answer": "no",
+      "evidence": "docs/product.md С-2.1: та же роль и цель принятия решения"
+    },
+    {
+      "question": "2",
+      "answer": "yes",
+      "evidence": "docs/design.md Э-1: новый режим и пустая выборка"
+    },
+    {
+      "question": "3",
+      "answer": "no",
+      "evidence": "docs/spec.md ФТ-3а: тот же порог readyAt, без изменения паузы и сумм"
+    },
+    {
+      "question": "4",
+      "answer": "no",
+      "evidence": "docs/api.md: listActive вызывается как прежде"
+    },
+    {
+      "question": "5",
+      "answer": "yes",
+      "evidence": "src/ui/Catalog.tsx: уже используемый для статуса readyAt теперь определяет видимость"
+    },
+    {
+      "question": "6",
+      "answer": "no",
+      "evidence": "docs/architecture.md: локальное чтение, нет платежей или новых прав"
+    },
+    {
+      "question": "7",
+      "answer": "no",
+      "evidence": "docs/spec.md: сохраняются НФТ-1 и НФТ-4"
+    },
+    {
+      "question": "8",
+      "answer": "no",
+      "evidence": "package-lock.json и IndexedDB без изменений, выпуск не запрошен"
+    }
+  ],
+  "files": [
+    ".gitmodules",
+    "method",
+    "tasks/T-009.md",
+    "src/ui/Catalog.tsx",
+    "src/ui/style.css",
+    "tests/browser/ready.pw.ts",
+    "lab/lab12/report.md",
+    "docs/product.md",
+    "docs/design.md",
+    "docs/spec.md",
+    "docs/tasks.md",
+    "docs/testing.md",
+    "docs/completeness.md",
+    "lab/lab12/work/request.txt",
+    "lab/lab12/work/requirements.json",
+    "lab/lab12/work/impact.json",
+    "lab/lab12/work/steps.json",
+    "lab/lab12/work/mode.json",
+    "lab/lab12/work/storage.json",
+    "lab/lab12/work/environment.json",
+    "lab/lab12/work/orchestration.json",
+    "lab/lab12/work/agents-baseline.json",
+    "lab/lab12/work/base.txt",
+    "lab/lab12/work/conflicts.md",
+    "lab/lab12/work/tests/ready.pw.ts",
+    "lab/lab12/work/test-manifest.json",
+    "lab/lab12/work/evidence.json",
+    "lab/lab12/work/checks.json",
+    "lab/lab12/work/review.md",
+    "lab/lab12/work/package.md",
+    "lab/lab12/work/green.txt",
+    "lab/lab12/work/repeat.txt",
+    "lab/lab12/work/commands.md",
+    "lab/lab12/work/runs/init.json",
+    "lab/lab12/work/runs/init.xml",
+    "lab/lab12/work/runs/after-a.json",
+    "lab/lab12/work/runs/after-a.xml",
+    "lab/lab12/work/runs/after-e.json",
+    "lab/lab12/work/runs/after-e.xml",
+    "lab/lab12/work/runs/package.json",
+    "lab/lab12/work/runs/package.xml",
+    ".gitattributes",
+    "lab/lab12/work/ready-1440-off.png",
+    "lab/lab12/work/ready-390-off.png",
+    "lab/lab12/work/ready-360-off.png",
+    "lab/lab12/work/ready-390-on.png",
+    "lab/lab12/work/ready-360-on.png",
+    "lab/lab12/work/ready-1440-on.png"
+  ]
+}
