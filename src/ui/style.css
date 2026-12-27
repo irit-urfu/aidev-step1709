@@ -95,7 +95,27 @@ button,.action {
   font-weight: 600;
 }
 
-button.secondary {
+.ready-filter {
+  width: fit-content;
+  margin-bottom: 20px;
+  border-radius: 24px;
+  padding: 10px 18px;
+  border-color: #315648;
+}
+
+.ready-filter span {
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.ready-filter[aria-pressed=true] span {
+  background: currentColor;
+}
+
+button.secondary,.ready-filter[aria-pressed=false] {
   color: #315648;
   background: white;
 }

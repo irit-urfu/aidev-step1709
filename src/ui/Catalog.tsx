@@ -14,6 +14,7 @@ export function Catalog({route,notice,confirmation,onNew}:{confirmation:string;r
   const id=match?.[1];
   const history=route==='#/history';
   const [data,setData]=useState<Wish[]>();
+  const [onlyReady,setOnlyReady]=useState(false);
   const [total,setTotal]=useState(0);
   const [error,setError]=useState('');
   const [decisionError,setDecisionError]=useState('');
@@ -55,7 +56,10 @@ export function Catalog({route,notice,confirmation,onNew}:{confirmation:string;r
     finally{lock.current=false;setBusy(false);}
   }
   const w=id?data?.[0]:undefined;
-  const ready=w && Date.now()>=w.readyAt;
+  const now=Date.now();
+  const ready=w && now>=w.readyAt;
+  const activeList=!history&&!id;
+  const visible=activeList&&onlyReady ? data?.filter(item=>item.readyAt<=now) : data;
   const problem=notice||error;
   return <section>
     <nav><a href="#/">Желания</a> · <a href="#/history">История</a></nav>
@@ -77,8 +81,15 @@ export function Catalog({route,notice,confirmation,onNew}:{confirmation:string;r
      </article>:<>
        {history && <article><h2>Сумма отказов</h2><strong>{money.format(total/100)}</strong><p>Это цены желаний, от которых вы отказались, а не подтверждённая экономия</p></article>}
        {!data.length && <p>{history?'Решений пока нет':'Пока ничего не хочется отложить'}</p>}
-       {data.map(item=><article key={item.id}><a href={'#/wish/'+encodeURIComponent(item.id)+(history?'?from=history':'')}><h2>{item.title}</h2></a><strong>{money.format(item.priceKopecks/100)}</strong>
-       <p>{history?outcome(item):Date.now()>=item.readyAt?'Можно решить':'Пауза ещё не закончилась'}</p><small>{date.format(item.decidedAt??item.readyAt)}</small></article>)}
+       {activeList && data.length>0 && <>
+         <button type="button" className="ready-filter" aria-pressed={onlyReady}
+           onClick={()=>setOnlyReady(value=>!value)}>
+           <span aria-hidden="true" /> Только готовые
+         </button>
+         {!visible?.length && <p role="status">Готовых желаний пока нет</p>}
+       </>}
+       {visible?.map(item=><article key={item.id}><a href={'#/wish/'+encodeURIComponent(item.id)+(history?'?from=history':'')}><h2>{item.title}</h2></a><strong>{money.format(item.priceKopecks/100)}</strong>
+       <p>{history?outcome(item):now>=item.readyAt?'Можно решить':'Пауза ещё не закончилась'}</p><small>{date.format(item.decidedAt??item.readyAt)}</small></article>)}
      </>}
   </section>;
 }
