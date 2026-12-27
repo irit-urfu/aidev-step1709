@@ -1,6 +1,6 @@
 # ДЗ 12. Только готовые
 
-[PR проекта](https://github.com/irit-urfu/aidev-step1709/compare/main...lab12) · [PR в методику № 29](https://github.com/Den-box/agent-development-method/pull/29) · [Только ДЗ 12](https://github.com/irit-urfu/aidev-step1709/compare/75b1479...lab12) · [Повторная проверка](work/repeat.txt)
+[PR проекта № 29](https://github.com/irit-urfu/aidev-step1709/pull/29) · [PR в методику № 29](https://github.com/Den-box/agent-development-method/pull/29) · [Только ДЗ 12](https://github.com/irit-urfu/aidev-step1709/compare/75b1479...lab12) · [Повторная проверка](work/repeat.txt)
 
 Пользователь открывает список желаний и хочет увидеть, по каким покупкам уже можно принять решение. Кнопка «Только готовые» скрывает ещё ожидающие записи. При точном совпадении срока с текущим временем запись остаётся. Повторное нажатие возвращает все активные желания. Если подходящих нет, доступен сброс. Состояние живёт до ухода с экрана. Паузы, цены, история и сохранённые данные не меняются.
 
