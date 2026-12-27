@@ -1,0 +1,46 @@
+[
+  {
+    "step": "0",
+    "status": "done",
+    "evidence": "runs\\after-a.json",
+    "exit_code": 0,
+    "command": "checks/run.py next --stage after-a",
+    "sha": "75b1479317ca075b04ea8315df285835e5e67a1d"
+  },
+  {
+    "step": "A",
+    "status": "done",
+    "evidence": "runs\\after-a.json",
+    "exit_code": 0,
+    "command": "checks/run.py next --stage after-a",
+    "sha": "75b1479317ca075b04ea8315df285835e5e67a1d"
+  },
+  {
+    "step": "B",
+    "status": "pending"
+  },
+  {
+    "step": "V",
+    "status": "pending"
+  },
+  {
+    "step": "G",
+    "status": "pending"
+  },
+  {
+    "step": "D",
+    "status": "pending"
+  },
+  {
+    "step": "E",
+    "status": "pending"
+  },
+  {
+    "step": "J",
+    "status": "pending"
+  },
+  {
+    "step": "Z",
+    "status": "pending"
+  }
+]
