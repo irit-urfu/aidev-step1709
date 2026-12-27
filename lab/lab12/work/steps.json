@@ -5,7 +5,7 @@
     "evidence": "runs\\after-a.json",
     "exit_code": 0,
     "command": "checks/run.py next --stage after-a",
-    "sha": "75b1479317ca075b04ea8315df285835e5e67a1d"
+    "sha": "3ffb60887b9abc358f0613da708a318ec7a78f2f"
   },
   {
     "step": "A",
@@ -13,7 +13,7 @@
     "evidence": "runs\\after-a.json",
     "exit_code": 0,
     "command": "checks/run.py next --stage after-a",
-    "sha": "75b1479317ca075b04ea8315df285835e5e67a1d"
+    "sha": "3ffb60887b9abc358f0613da708a318ec7a78f2f"
   },
   {
     "step": "B",

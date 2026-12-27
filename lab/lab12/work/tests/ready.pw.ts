@@ -123,6 +123,11 @@ test('ФТ-3а · карточка, история и новый вход', asyn
 test('НФТ-3 · фильтр не отправляет запросов, не записывает данные и сохраняет HTML как текст', async ({ page }) => {
   const title = '<img src=x onerror=alert(1)>';
   await openList(page, [[title, 0], ['Часы', 1]]);
+  await expect(cards(page)).toHaveCount(2);
+  await page.evaluate(async () => {
+    document.documentElement.getBoundingClientRect();
+    await document.fonts.ready;
+  });
   const requests: string[] = [];
   page.on('request', request => requests.push(request.url()));
   await page.evaluate(() => {
